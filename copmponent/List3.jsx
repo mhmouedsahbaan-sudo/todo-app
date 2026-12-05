@@ -1,0 +1,131 @@
+import CheckIcon from "@mui/icons-material/Check";
+import ClearIcon from "@mui/icons-material/Clear";
+import IconButton from "@mui/material/IconButton";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import Button from "@mui/material/Button";
+import { useOutletContext } from "react-router";
+export default function List3() {
+  const {
+    Delte,
+    saveEdit,
+    edting,
+    setedeting,
+    handleToggleComplete,
+    cards,
+    opens,
+    setopens,
+  } = useOutletContext();
+  const filtering = cards.filter((items) => items.isCompleted === false);
+  console.log();
+
+  return (
+    <>
+      {filtering.map(function (items) {
+        return (
+          <div className="parnt" key={items.id}>
+            <div>
+              <p>{items.title}</p>
+              <p>{items.description}</p>
+            </div>
+            <div>
+              <Button
+                onClick={() => setopens({ opens: true, id: items.id })}
+                startIcon={
+                  <DeleteIcon
+                    sx={{
+                      color: "white",
+                      backgroundColor: "red",
+                      padding: "5px",
+                      borderRadius: "50%",
+                    }}
+                  />
+                }
+              ></Button>
+              <Button
+                onClick={() => {
+                  const selcted = { ...items, isopening: true };
+                  setedeting(selcted);
+                }}
+                startIcon={
+                  <EditIcon
+                    sx={{
+                      color: "white",
+                      backgroundColor: "blue",
+                      padding: "5px",
+                      borderRadius: "50%",
+                    }}
+                  />
+                }
+              ></Button>
+              <IconButton
+                aria-label="toggle status"
+                color={items.isCompleted ? "success" : "error"}
+                onClick={() => handleToggleComplete(items.id)}
+              >
+                {items.isCompleted ? (
+                  <CheckIcon
+                    sx={{
+                      backgroundColor: "green",
+                      color: "white",
+                      padding: "2px",
+                      borderRadius: "50%",
+                    }}
+                  />
+                ) : (
+                  <ClearIcon
+                    sx={{
+                      backgroundColor: "red",
+                      color: "white",
+                      padding: "2px",
+                      borderRadius: "50%",
+                    }}
+                  />
+                )}
+              </IconButton>
+            </div>
+          </div>
+        );
+      })}
+      {edting?.isopening && (
+        <div className="shdow" onClick={() => setedeting(null)}>
+          <form
+            className="frist"
+            onSubmit={saveEdit}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <input
+              type="text"
+              value={edting.title}
+              onChange={(e) =>
+                setedeting((prv) => ({ ...prv, title: e.target.value }))
+              }
+            />
+            <input
+              type="text"
+              value={edting.description}
+              onChange={(e) =>
+                setedeting((prv) => ({ ...prv, description: e.target.value }))
+              }
+            />
+
+            <Button type="submit">send</Button>
+          </form>
+        </div>
+      )}
+      {opens.opens && (
+        <div className="shdow" onClick={() => setopens({ opens: false })}>
+          <div onClick={(e) => e.stopPropagation()} className="frist">
+            <p>Are you sure you want to delete this item?</p>
+            <div className="btn">
+            <button onClick={() => Delte()}>Confirm</button>
+            <button
+              onClick={() => setopens({ opens: false, id: null })}
+            >Cancel</button>
+          </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

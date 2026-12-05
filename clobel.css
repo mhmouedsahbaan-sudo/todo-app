@@ -1,0 +1,119 @@
+.links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.links button {
+  background-color: transparent;
+  border: none;
+}
+.parnt,
+.links {
+  background: linear-gradient(135deg, #0b2d6b, #2563eb, #3b82f6, #0b2d6b);
+  border: 4px solid white;
+  border-radius: 10px;
+  color: white;
+  margin-bottom: 10px;
+  display: flex;
+    padding: 10px;
+
+}
+.parnt {
+  transition: padding 0.3s ease-in-out;
+  align-items: center;
+  min-height: 100px;
+  justify-content: space-between;
+}
+
+.parnt:hover {
+  padding: 20px;
+}
+.parnt div:last-child {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.parnt p {
+  word-break: break-all;
+  white-space: break-word;
+}
+.shdow {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+a {
+  text-decoration: none;
+  padding: 10px;
+}
+
+.frist {
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0b2d6b, #2563eb, #3b82f6, #0b2d6b);
+}
+.frist input {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 1px solid blue;
+  outline: none;
+  color: white;
+  background-color: transparent;
+}
+.frist button {
+  padding: 10px;
+  background: linear-gradient(135deg, #071a3f, #2563eb, #3b82f6, #0b2d6b);
+  color: white;
+}
+.last {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  
+}
+.last input {
+  outline: none;
+  border: none;
+  border-bottom: 1px solid blue;
+  background-color: transparent;
+}
+.last button {
+  outline: none;
+  border: none;
+  padding: 5px;
+  color: white;
+}
+.btn {
+  display: flex;
+  gap: 10px;
+  border: none;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .parnt,
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+  }
+}
+@media (max-width: 240px) {
+  .parnt div:last-child,.last {
+    flex-wrap: wrap;
+  }
+
+}
