@@ -17,8 +17,6 @@ export default function List3() {
     setopens,
   } = useOutletContext();
   const filtering = cards.filter((items) => items.isCompleted === false);
-  console.log();
-
   return (
     <>
       {filtering.map(function (items) {
@@ -30,7 +28,7 @@ export default function List3() {
             </div>
             <div>
               <Button
-                onClick={() => setopens({ opens: true, id: items.id })}
+                onClick={() => setopens({ open: true, id: items.id })}
                 startIcon={
                   <DeleteIcon
                     sx={{
@@ -109,20 +107,22 @@ export default function List3() {
               }
             />
 
-            <Button type="submit">send</Button>
+            <Button type="submit">أرسال</Button>
           </form>
         </div>
       )}
-      {opens.opens && (
-        <div className="shdow" onClick={() => setopens({ opens: false })}>
+      {opens.open && (
+        <div className="shdow" onClick={() => setopens({ open: false })}>
           <div onClick={(e) => e.stopPropagation()} className="frist">
-            <p>Are you sure you want to delete this item?</p>
+            <p className="massges">
+              هل انت متاكد من حذف هذة المهمة لايمكن الترجع بعد الحذف
+            </p>
             <div className="btn">
-            <button onClick={() => Delte()}>Confirm</button>
-            <button
-              onClick={() => setopens({ opens: false, id: null })}
-            >Cancel</button>
-          </div>
+              <button onClick={() => Delte()}>حذف</button>
+              <button onClick={() => setopens({ open: false, id: null })}>
+                إلغاء{" "}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -1,7 +1,12 @@
+body {
+  background: linear-gradient(135deg, #0b2d6b, #2563eb, #3b82f6, #0b2d6b);
+  height: 100vh;
+}
 .links {
   display: flex;
   justify-content: center;
   align-items: center;
+    padding: 20px;
 }
 .links button {
   background-color: transparent;
@@ -15,14 +20,13 @@
   color: white;
   margin-bottom: 10px;
   display: flex;
-    padding: 10px;
-
 }
 .parnt {
   transition: padding 0.3s ease-in-out;
   align-items: center;
   min-height: 100px;
   justify-content: space-between;
+  padding: 10px;
 }
 
 .parnt:hover {
@@ -80,7 +84,6 @@ a {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  
 }
 .last input {
   outline: none;
@@ -93,6 +96,7 @@ a {
   border: none;
   padding: 5px;
   color: white;
+  border-radius: 10px;
 }
 .btn {
   display: flex;
@@ -100,7 +104,10 @@ a {
   border: none;
   outline: none;
 }
-
+.massges {
+width: 200px;
+letter-spacing: 2px;
+}
 @media (max-width: 600px) {
   .parnt,
   .links {
@@ -112,8 +119,8 @@ a {
   }
 }
 @media (max-width: 240px) {
-  .parnt div:last-child,.last {
+  .parnt div:last-child,
+  .last {
     flex-wrap: wrap;
   }
-
 }

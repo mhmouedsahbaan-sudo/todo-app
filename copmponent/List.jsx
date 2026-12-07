@@ -32,7 +32,7 @@ export default function List() {
             </div>
             <div>
               <Button
-                onClick={() => setopens({ opens: true, id: items.id })}
+                onClick={() => setopens({ open: true, id: items.id })}
                 startIcon={
                   <DeleteIcon
                     sx={{
@@ -54,8 +54,11 @@ export default function List() {
                     sx={{
                       color: "white",
                       backgroundColor: "blue",
-                      padding: "5px",
+                      padding: "4px",
                       borderRadius: "50%",
+                      display: "flex",
+                      justifyContent:"center",
+                      alignItems:"center",
                     }}
                   />
                 }
@@ -111,7 +114,7 @@ export default function List() {
               }
             />
 
-            <Button type="submit">send</Button>
+            <Button type="submit">ارسال</Button>
           </form>
         </div>
       )}
@@ -132,17 +135,19 @@ export default function List() {
           }}
           type="submit"
         >
-          adding
+          اضافة
         </button>
       </form>
-      {opens.opens && (
+      {opens.open && (
         <div className="shdow" onClick={() => setopens({ opens: false })}>
           <div onClick={(e) => e.stopPropagation()} className="frist">
-            <p>Are you sure you want to delete this item?</p>
+            <p className="massges">
+              هل انت متاكد من حذف هذة المهمة لايمكن الترجع بعد الحذف
+            </p>
             <div className="btn">
-              <button onClick={() => Delte()}>Confirm</button>
-              <button onClick={() => setopens({ opens: false, id: null })}>
-                Cancel
+              <button onClick={() => Delte()}>تاكيد</button>
+              <button onClick={() => setopens({ open: false, id: null })}>
+                إلغاء
               </button>
             </div>
           </div>
